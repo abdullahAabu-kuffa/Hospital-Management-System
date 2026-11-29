@@ -1,27 +1,21 @@
-
-
-UPDATE doctors SET name ='Dr. Abdullah A.Abu-kuffa' WHERE doctor_id = 1;
+/*UPDATE doctors SET name ='Dr. Abdullah A.Abu-kuffa' WHERE doctor_id = 1;
 
 /*
 --CALL GetPatientsByRoom('101');
 CREATE VIEW Billing_Summary as 
 SELECT p.name as patient_name ,
-       b.total_amount as total_amount,
-       b.bill_date as bill_date,
-       b.payment_status 
+b.total_amount as total_amount,
+b.bill_date as bill_date,
+b.payment_status 
 FROM patients p JOIN billing b ON p.patient_id = b.patient_id;
 */
-
-
-
-
 
 /*SELECT p.name, MAX(mr.visit_date) AS latest_visit
 FROM patients p
 JOIN medical_records mr ON p.patient_id = mr.patient_id
 GROUP BY p.patient_id;
 SELECT p.name as name_patient ,mr.visit_date as last_visit_data
- FROM patients p 
+FROM patients p 
 JOIN medical_records mr  ON p.patient_id = mr.patient_id
 ORDER BY mr.visit_date;
 */
@@ -68,3 +62,5 @@ JOIN rooms on room_assignments.room_id = rooms.room_id;
 SELECT staff.name , departments.name FROM staff JOIN departments ON
 staff.department_id = departments.department_id;
 */
+
+SHOW TABLES;

@@ -8,20 +8,17 @@ For a short reference, see [README.md](README.md).
 
 It is a **MySQL database** for a hospital. It stores departments, doctors, staff, patients, appointments, medical records, bills, and rooms.
 
-It is **only a database**. There is no website, app, or backend code. All the sample data is made up.
+The database scripts are in `database/`. A small Node.js and Express API is in `backend/`. There is no website. All the sample data is made up.
 
 ## 2. The files, in reading order
 
 | Order | File                      | What you learn from it                              |
 | ----- | ------------------------- | --------------------------------------------------- |
 | 1     | `README.md`               | Short overview                                      |
-| 2     | `schema.sql`              | Tables, columns, keys, and rules                    |
-| 3     | `data.sql`                | What real rows look like                            |
+| 2     | `database/schema.sql`     | Tables, columns, keys, and rules                    |
+| 3     | `database/data.sql`       | What real rows look like                            |
 | 4     | `MySQL local.session.sql` | Practice queries (read section 7 first)             |
-| 5     | `recover_1_prepare.sql`   | First step of data recovery                         |
-| 6     | `recover_2_import.sql`    | Last step of data recovery                          |
-| -     | `Hospital.session.sql`    | Scratch queries on the recovered database           |
-| -     | `demo/`                   | Binary data files. Do not open or edit them         |
+| -     | `Hospital.session.sql`    | Scratch queries on the `demo` database              |
 
 ## 3. Setup
 
@@ -34,13 +31,13 @@ You need **MySQL 8.0** and a client: the `mysql` command line tool, or the **SQL
    cd Hospital-Management-System
    ```
 
-   If `schema.sql` is missing, the newest work is not in `main` yet. Run `git switch add-schema-and-recovery-scripts`.
+   If `database/schema.sql` is missing, the newest work is not in `main` yet. Run `git switch add-schema-and-recovery-scripts`.
 
 2. Create the tables, then load the data:
 
    ```bash
-   mysql -u root -p -e "source schema.sql"
-   mysql -u root -p -e "source data.sql"
+   mysql -u root -p -e "source database/schema.sql"
+   mysql -u root -p -e "source database/data.sql"
    ```
 
    Run each script **once**. A second run fails because the tables and rows already exist.
@@ -221,24 +218,7 @@ Some queries in `MySQL local.session.sql` show these mistakes. Most of that file
 
 The file also mentions a view (`Billing_Summary`) and a procedure (`GetPatientsByRoom`). `schema.sql` creates neither of them. The view's SQL is in the file, but the procedure's code is not.
 
-## 8. Data recovery (advanced)
-
-Skip this on your first day. You do not need it for normal work.
-
-MySQL (InnoDB) can keep each table in its own `.ibd` file. The `demo/` folder holds the files of the original database. The scripts load them into a **separate** database, `demo_recover`:
-
-1. `recover_1_prepare.sql` creates empty copies of the tables, then runs `DISCARD TABLESPACE` to remove their empty data files.
-2. You copy the old `.ibd` files into the `demo_recover` data folder.
-3. `recover_2_import.sql` runs `IMPORT TABLESPACE` so MySQL reads the old files.
-
-Follow the exact steps in [README.md](README.md#recovering-data-from-the-ibd-files).
-
-- Copy the files. Do not move them.
-- `DISCARD TABLESPACE` deletes a table's data. Run it only on `demo_recover`.
-- The recovered data can be different from `data.sql`.
-- `Hospital.session.sql` queries `demo_recover`, so it works only after recovery.
-
-## 9. How we work with Git
+## 8. How we work with Git
 
 1. Start from the latest `main`:
 
@@ -256,10 +236,9 @@ Rules:
 
 - **Never commit passwords.** Check `.vscode/settings.json` before you commit, because SQLTools can save connection details there.
 - If you change `schema.sql`, update `data.sql`, `README.md`, and this guide too.
-- Do not edit the files in `demo/`.
 - Use made-up data only. Never add real patient information.
 
-## 10. Check yourself
+## 9. Check yourself
 
 You know the project when you can:
 
@@ -268,4 +247,3 @@ You know the project when you can:
 - [ ] Explain the difference between `appointments` and `medical_records`
 - [ ] Say which rules the database does **not** enforce
 - [ ] Solve exercises 1 to 8 without the answers
-- [ ] Explain why the recovery uses a separate database

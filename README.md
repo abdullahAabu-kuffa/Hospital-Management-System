@@ -77,6 +77,7 @@ WHERE b.payment_status IN ('Unpaid', 'Pending');
 | ------------------------- | -------------------------------------------- |
 | `database/schema.sql`     | Creates the `demo` database and its tables   |
 | `database/data.sql`       | Loads the sample data                        |
+| `database/views.sql`      | Creates the `Billing_Summary` view           |
 | `backend/`                | Node.js and Express API                      |
 | `MySQL local.session.sql` | Practice queries, mostly commented out       |
 | `Hospital.session.sql`    | Scratch queries against `demo`               |

@@ -22,3 +22,15 @@ exports.create = async ({ name, specialty, phone, email, department_id }) => {
   );
   return result.insertId;
 };
+
+exports.update = async (id, { name, specialty, phone, email, department_id }) => {
+  await db.execute(
+    'UPDATE doctors SET name = ?, specialty = ?, phone = ?, email = ?, department_id = ? WHERE doctor_id = ?',
+    [name, specialty, phone, email, department_id, id]
+  );
+};
+
+exports.remove = async (id) => {
+  const [result] = await db.execute('DELETE FROM doctors WHERE doctor_id = ?', [id]);
+  return result.affectedRows > 0;
+};

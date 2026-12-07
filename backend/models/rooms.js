@@ -18,3 +18,15 @@ exports.create = async ({ room_number, room_type, capacity, is_available }) => {
   );
   return result.insertId;
 };
+
+exports.update = async (id, { room_number, room_type, capacity, is_available }) => {
+  await db.execute(
+    'UPDATE rooms SET room_number = ?, room_type = ?, capacity = ?, is_available = ? WHERE room_id = ?',
+    [room_number, room_type, capacity, is_available, id]
+  );
+};
+
+exports.remove = async (id) => {
+  const [result] = await db.execute('DELETE FROM rooms WHERE room_id = ?', [id]);
+  return result.affectedRows > 0;
+};

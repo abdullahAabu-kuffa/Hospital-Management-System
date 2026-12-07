@@ -24,3 +24,16 @@ exports.create = async ({ patient_id, doctor_id, appointment_date, reason, statu
   );
   return result.insertId;
 };
+
+exports.update = async (id, { patient_id, doctor_id, appointment_date, reason, status }) => {
+  await db.execute(
+    `UPDATE appointments SET patient_id = ?, doctor_id = ?, appointment_date = ?, reason = ?, status = ?
+     WHERE appointment_id = ?`,
+    [patient_id, doctor_id, appointment_date, reason ?? null, status, id]
+  );
+};
+
+exports.remove = async (id) => {
+  const [result] = await db.execute('DELETE FROM appointments WHERE appointment_id = ?', [id]);
+  return result.affectedRows > 0;
+};

@@ -22,3 +22,15 @@ exports.create = async ({ patient_id, total_amount, bill_date, payment_status })
   );
   return result.insertId;
 };
+
+exports.update = async (id, { patient_id, total_amount, bill_date, payment_status }) => {
+  await db.execute(
+    'UPDATE billing SET patient_id = ?, total_amount = ?, bill_date = ?, payment_status = ? WHERE bill_id = ?',
+    [patient_id, total_amount, bill_date, payment_status, id]
+  );
+};
+
+exports.remove = async (id) => {
+  const [result] = await db.execute('DELETE FROM billing WHERE bill_id = ?', [id]);
+  return result.affectedRows > 0;
+};

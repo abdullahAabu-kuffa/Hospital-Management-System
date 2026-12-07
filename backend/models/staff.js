@@ -22,3 +22,15 @@ exports.create = async ({ name, role, phone, email, department_id }) => {
   );
   return result.insertId;
 };
+
+exports.update = async (id, { name, role, phone, email, department_id }) => {
+  await db.execute(
+    'UPDATE staff SET name = ?, role = ?, phone = ?, email = ?, department_id = ? WHERE staff_id = ?',
+    [name, role, phone, email, department_id, id]
+  );
+};
+
+exports.remove = async (id) => {
+  const [result] = await db.execute('DELETE FROM staff WHERE staff_id = ?', [id]);
+  return result.affectedRows > 0;
+};

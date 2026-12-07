@@ -18,3 +18,15 @@ exports.create = async ({ patient_id, name, gender, phone, address, blood_group,
   );
   return patient_id; // not auto-increment
 };
+
+exports.update = async (id, { name, gender, phone, address, blood_group, dob }) => {
+  await db.execute(
+    'UPDATE patients SET name = ?, gender = ?, phone = ?, address = ?, blood_group = ?, dob = ? WHERE patient_id = ?',
+    [name, gender ?? null, phone ?? null, address ?? null, blood_group ?? null, dob ?? null, id]
+  );
+};
+
+exports.remove = async (id) => {
+  const [result] = await db.execute('DELETE FROM patients WHERE patient_id = ?', [id]);
+  return result.affectedRows > 0;
+};

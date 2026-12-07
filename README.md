@@ -12,8 +12,8 @@ A MySQL database for a hospital: departments, doctors, staff, patients, appointm
 From the project folder, create the tables and then load the sample data:
 
 ```bash
-mysql -u root -p -e "source schema.sql"
-mysql -u root -p -e "source data.sql"
+mysql -u root -p -e "source database/schema.sql"
+mysql -u root -p -e "source database/data.sql"
 ```
 
 This creates a database named `demo`. Run each script only once. All the sample data is made up.
@@ -71,24 +71,13 @@ JOIN patients p ON p.patient_id = b.patient_id
 WHERE b.payment_status IN ('Unpaid', 'Pending');
 ```
 
-## Recovering data from the `.ibd` files
-
-The `demo/` folder holds the InnoDB data files of the original database. To read their data, import them into a separate database named `demo_recover`.
-
-1. If the `demo` database doesn't exist yet, run `schema.sql`. Then run `recover_1_prepare.sql`. It creates `demo_recover` with empty tables, removes their data files, and shows your MySQL version and data folder.
-2. Copy the `.ibd` files from `demo/` into the `demo_recover` folder inside that data folder. Copy them rather than moving them, so you keep the originals. The MySQL server needs permission to read and write the copies.
-3. Run `recover_2_import.sql`. A warning about a missing `.cfg` file is expected.
-
-`recover_1_prepare.sql` stops with an error if `demo_recover` already exists.
-
 ## Project files
 
 | File                      | Purpose                                      |
 | ------------------------- | -------------------------------------------- |
-| `schema.sql`              | Creates the `demo` database and its tables   |
-| `data.sql`                | Loads the sample data                        |
-| `recover_1_prepare.sql`   | Prepares `demo_recover` for the import       |
-| `recover_2_import.sql`    | Imports the copied `.ibd` files              |
+| `database/schema.sql`     | Creates the `demo` database and its tables   |
+| `database/data.sql`       | Loads the sample data                        |
+| `database/views.sql`      | Creates the `Billing_Summary` view           |
+| `backend/`                | Node.js and Express API                      |
 | `MySQL local.session.sql` | Practice queries, mostly commented out       |
-| `Hospital.session.sql`    | Scratch queries against `demo_recover`       |
-| `demo/`                   | Original InnoDB data files                   |
+| `Hospital.session.sql`    | Scratch queries against `demo`               |

@@ -16,7 +16,7 @@ CREATE TABLE departments (
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE patients (
-  patient_id  INT NOT NULL,
+  patient_id  INT NOT NULL AUTO_INCREMENT,
   name        VARCHAR(30),
   gender      VARCHAR(30),
   phone       VARCHAR(15),

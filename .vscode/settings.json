@@ -12,7 +12,20 @@
             "driver": "MySQL",
             "database": "demo",
             "username": "root",
+            "askForPassword": true,
             "name": "Hospital"
+        },
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "PostgreSQL ",
+            "database": "postgres",
+            "username": "postgres",
+            "askForPassword": true,
+            "connectionTimeout": 30
         }
     ]
 }

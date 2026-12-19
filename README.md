@@ -23,6 +23,9 @@ This creates a database named `demo`. Run each script only once. All the sample 
 Docker Compose starts the API and MySQL 8.0.41 together. It initializes the database from
 `database/schema.sql`, `database/data.sql`, and `database/views.sql`.
 
+For complete setup, run, stop, reset, and troubleshooting instructions, see
+[DOCKER.md](DOCKER.md).
+
 1. Copy the example environment file:
 
    ```bash

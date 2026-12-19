@@ -18,6 +18,30 @@ mysql -u root -p -e "source database/data.sql"
 
 This creates a database named `demo`. Run each script only once. All the sample data is made up.
 
+## Run with Docker
+
+Docker Compose starts the API and MySQL 8.0.41 together. It initializes the database from
+`database/schema.sql`, `database/data.sql`, and `database/views.sql`.
+
+1. Copy the example environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Change the passwords in `.env`, then start the services:
+
+   ```bash
+   docker compose up --build
+   ```
+
+3. Open `http://localhost:3000/patients` to verify the API.
+
+The API is available on `API_PORT` (default `3000`) and MySQL on `MYSQL_PORT` (default `3307`)
+to avoid conflicting with a locally installed MySQL server on port `3306`.
+To stop the containers, run `docker compose down`. To remove the database volume and start from
+fresh sample data, run `docker compose down -v`.
+
 ## Database structure
 
 | Table              | Contents                           | Links to              |
@@ -78,6 +102,7 @@ WHERE b.payment_status IN ('Unpaid', 'Pending');
 | `database/schema.sql`     | Creates the `demo` database and its tables   |
 | `database/data.sql`       | Loads the sample data                        |
 | `database/views.sql`      | Creates the `Billing_Summary` view           |
-| `backend/`                | Node.js and Express API                      |
+| `backend/src/`             | Node.js and Express API source               |
+| `backend/`                 | Backend package, Dockerfile, and dependencies |
 | `MySQL local.session.sql` | Practice queries, mostly commented out       |
 | `Hospital.session.sql`    | Scratch queries against `demo`               |

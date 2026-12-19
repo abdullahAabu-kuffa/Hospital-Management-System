@@ -1,6 +1,6 @@
 const express = require('express');
-const controller = require('../controllers/patients');
-const checkId = require('../utils/checkId');
+const controller = require('../controllers/staff');
+const checkId = require('../../utils/checkId');
 
 const router = express.Router();
 router.param('id', checkId);

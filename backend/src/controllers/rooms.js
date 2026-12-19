@@ -1,7 +1,7 @@
 const Room = require('../models/rooms');
-const sendDbError = require('../utils/sendDbError');
-const { updateHandler, removeHandler } = require('../utils/crudHandlers');
-const { isText } = require('../utils/validators');
+const sendDbError = require('../../utils/sendDbError');
+const { updateHandler, removeHandler } = require('../../utils/crudHandlers');
+const { isText } = require('../../utils/validators');
 
 const notFound = 'Room not found';
 const dbErrors = {

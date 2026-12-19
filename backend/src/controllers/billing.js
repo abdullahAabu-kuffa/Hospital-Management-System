@@ -1,7 +1,7 @@
 const Bill = require('../models/billing');
-const sendDbError = require('../utils/sendDbError');
-const { updateHandler, removeHandler } = require('../utils/crudHandlers');
-const { isDate } = require('../utils/validators');
+const sendDbError = require('../../utils/sendDbError');
+const { updateHandler, removeHandler } = require('../../utils/crudHandlers');
+const { isDate } = require('../../utils/validators');
 
 const STATUSES = ['Paid', 'Unpaid', 'Pending'];
 

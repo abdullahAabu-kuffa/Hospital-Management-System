@@ -1,7 +1,7 @@
 const Staff = require('../models/staff');
-const sendDbError = require('../utils/sendDbError');
-const { updateHandler, removeHandler } = require('../utils/crudHandlers');
-const { isText } = require('../utils/validators');
+const sendDbError = require('../../utils/sendDbError');
+const { updateHandler, removeHandler } = require('../../utils/crudHandlers');
+const { isText } = require('../../utils/validators');
 
 const notFound = 'Staff member not found';
 const dbErrors = {

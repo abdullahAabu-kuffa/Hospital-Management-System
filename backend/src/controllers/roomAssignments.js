@@ -1,7 +1,7 @@
 const RoomAssignment = require('../models/roomAssignments');
-const sendDbError = require('../utils/sendDbError');
-const { updateHandler, removeHandler } = require('../utils/crudHandlers');
-const { isDate } = require('../utils/validators');
+const sendDbError = require('../../utils/sendDbError');
+const { updateHandler, removeHandler } = require('../../utils/crudHandlers');
+const { isDate } = require('../../utils/validators');
 
 const notFound = 'Room assignment not found';
 const dbErrors = {

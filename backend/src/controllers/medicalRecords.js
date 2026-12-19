@@ -1,7 +1,7 @@
 const MedicalRecord = require('../models/medicalRecords');
-const sendDbError = require('../utils/sendDbError');
-const { updateHandler, removeHandler } = require('../utils/crudHandlers');
-const { isDate, isOptionalText } = require('../utils/validators');
+const sendDbError = require('../../utils/sendDbError');
+const { updateHandler, removeHandler } = require('../../utils/crudHandlers');
+const { isDate, isOptionalText } = require('../../utils/validators');
 
 const notFound = 'Medical record not found';
 const dbErrors = {

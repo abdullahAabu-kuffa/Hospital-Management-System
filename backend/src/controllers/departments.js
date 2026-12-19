@@ -1,7 +1,7 @@
 const Department = require('../models/departments');
-const sendDbError = require('../utils/sendDbError');
-const { updateHandler, removeHandler } = require('../utils/crudHandlers');
-const { isText } = require('../utils/validators');
+const sendDbError = require('../../utils/sendDbError');
+const { updateHandler, removeHandler } = require('../../utils/crudHandlers');
+const { isText } = require('../../utils/validators');
 
 const notFound = 'Department not found';
 const dbErrors = {

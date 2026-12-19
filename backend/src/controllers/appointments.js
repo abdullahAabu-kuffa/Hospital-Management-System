@@ -1,7 +1,7 @@
 const Appointment = require('../models/appointments');
-const sendDbError = require('../utils/sendDbError');
-const { updateHandler, removeHandler } = require('../utils/crudHandlers');
-const { isDate, isOptionalText } = require('../utils/validators');
+const sendDbError = require('../../utils/sendDbError');
+const { updateHandler, removeHandler } = require('../../utils/crudHandlers');
+const { isDate, isOptionalText } = require('../../utils/validators');
 
 const STATUSES = ['Scheduled', 'Completed', 'Cancelled'];
 
